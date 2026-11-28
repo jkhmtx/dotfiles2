@@ -9,7 +9,11 @@
       graphics.enable = true;
       nvidia = {
         modesetting.enable = true;
-        open = false;
+        # Open kernel modules (Turing or newer) are required for kernelSuspendNotifier, which nixpkgs
+        # enables by default on driver >= 595: VRAM is restored inside the kernel's resume path
+        # instead of by nvidia-resume.service, which runs after user space has already thawed and
+        # left Hyprland/hyprlock/kitty rendering from unrestored VRAM (garbled textures and colors).
+        open = true;
 
         # Nvidia power management. Experimental, and can cause sleep/suspend to fail.
         # Enable this if you have graphical corruption issues or application crashes after waking

@@ -42,7 +42,7 @@ local menu = "rofi -show drun"
 local browser = "librewolf"
 local appBar = "waybar"
 local notifications = "dunst"
-local screenshotArea = "grimblast area copy"
+local screenshotArea = "grimblast --notify copy area"
 
 --################
 --## AUTOSTART ###

@@ -132,7 +132,7 @@
       );
   in {
     devShell.x86_64-linux = configs.nixos.users.jakeh.devShell;
-    devShell.aarch64-darwin = configs.SB-US-B0E2-jhamilton.users.jake.devShell;
+    devShell.aarch64-darwin = configs.jakeham-02.users.jake.devShell;
 
     homeConfigurations = nixpkgs.lib.concatMapAttrs (host: config:
       nixpkgs.lib.mapAttrs' (name: user: nixpkgs.lib.nameValuePair "${name}@${host}" user.homeManagerConfiguration) config.users)
@@ -140,6 +140,6 @@
     nixosConfigurations = nixpkgs.lib.filterAttrs (_: config: config != null) (builtins.mapAttrs (_: config: config.nixosConfiguration) configs);
 
     scripts.x86_64-linux.default = configs.nixos.users.jakeh.scripts;
-    scripts.aarch64-darwin.default = configs."Jakes-MacBook-Pro.local".users.jake.scripts;
+    scripts.aarch64-darwin.default = configs.jakeham-02.users.jake.scripts;
   };
 }

@@ -17,6 +17,7 @@
     runtimeInputs = [pkgs.nodejs];
     runtimeEnv = {
       DISABLE_AUTOUPDATER = "1";
+      FORCE_AUTOUPDATE_PLUGINS = "1";
       NODE_MODULES = "${nodeModules}";
       CLAUDE_SETTINGS = "${settings}";
     };

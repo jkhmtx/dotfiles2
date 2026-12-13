@@ -2,6 +2,8 @@
   networking.networkmanager = {
     enable = true;
 
+    wifi.powersave = false;
+
     ensureProfiles = {
       secrets.entries = [
         {

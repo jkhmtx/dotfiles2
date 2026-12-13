@@ -31,6 +31,7 @@ in {
       }))
       pkgs.swayimg
       pkgs.grimblast
+      (import ./scripts/suspend-idle {inherit pkgs;})
     ];
 
     home.file = lib.home-manager.mkSymlinkAttrs {

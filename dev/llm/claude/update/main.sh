@@ -6,6 +6,6 @@ export DOTFILES_DIR="${DOTFILES_DIR}"
 
 cd "${DOTFILES_DIR}"/dev/llm/claude
 
-rm -f package-lock.json
+rm -rf node_modules package-lock.json
 
-npm install
+npm install --package-lock-only

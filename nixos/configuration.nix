@@ -12,6 +12,7 @@
     ./hardware-configuration.nix
     ./networking
     ./password-manager
+    ./power
   ];
   boot.kernelPackages = pkgs.linuxPackages_latest;
 

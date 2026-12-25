@@ -4,7 +4,7 @@
     users.users.jakeh = {
       isNormalUser = true;
       description = "Jake Hamilton";
-      extraGroups = ["networkmanager" "steamlibrary" "wheel"];
+      extraGroups = ["docker" "networkmanager" "steamlibrary" "wheel"];
       shell = pkgs.zsh;
       openssh.authorizedKeys.keys = [
         (builtins.readFile ../../id_ed25519.pub)

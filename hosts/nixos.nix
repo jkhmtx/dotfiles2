@@ -35,6 +35,7 @@ in {
       ../dev/direnv
       ../dev/git
       ../dev/github
+      ../dev/k8s
       ../dev/llm/claude
       ../dev/nvim
       ../dev/rust

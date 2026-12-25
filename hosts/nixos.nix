@@ -44,6 +44,7 @@ in {
       ../browser
       ../home-manager
       ../hypr
+      ../pomodoro
       ../secrets/home-manager.nix
       ../shell
       ../shell/linux.nix

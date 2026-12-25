@@ -5,6 +5,7 @@
   imports = [
     ./audio
     ./browser
+    ./containers
     ./display
     ./games
     ./hardware/nvidia.nix

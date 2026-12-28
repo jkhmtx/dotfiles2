@@ -16,6 +16,10 @@ in
         command = pkgs.lib.getExe ccstatusline;
         padding = 0;
       };
+      enableArtifact = false;
+      feedbackSurveyRate = 0;
+      gcpAuthRefresh = "gcloud auth application-default login";
+      autoMemoryEnabled = false;
     };
     checkPhase = ''
       ${pkgs.check-jsonschema}/bin/check-jsonschema --schemafile ${schema} "$target"

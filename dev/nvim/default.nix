@@ -57,7 +57,7 @@ in {
             biome
             eslint
             prettier
-            vtsls
+            typescript
           ];
 
           jq = [

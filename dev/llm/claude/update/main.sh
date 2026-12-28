@@ -10,6 +10,12 @@ rm -rf node_modules package-lock.json
 
 npm install --package-lock-only
 
+npmjs=https://registry.npmjs.org/
+firewall=https://firewall.drata.net/npm/
+sed "s|${firewall}|${npmjs}|g" package-lock.json >package-lock.tmp.json
+sed "s|${npmjs}|${firewall}|g" package-lock.tmp.json >package-lock.firewall.json
+mv package-lock.tmp.json package-lock.json
+
 version=$(jq -r '.packages["node_modules/@anthropic-ai/claude-code"].version' package-lock.json)
 published=$(npm view @anthropic-ai/claude-code time --json | jq -r --arg v "${version}" '.[$v]')
 

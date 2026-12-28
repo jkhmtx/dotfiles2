@@ -8,6 +8,11 @@
   inherit (config.home) homeDirectory;
   nodeModules = pkgs.importNpmLock.buildNodeModules {
     npmRoot = ./.;
+    packageLock = builtins.fromJSON (builtins.readFile (
+      if mySpecialArgs.host == "jakeham-02"
+      then ./package-lock.firewall.json
+      else ./package-lock.json
+    ));
     nodejs = pkgs.nodejs;
   };
   ccstatusline = import ./ccstatusline {inherit pkgs nodeModules;};

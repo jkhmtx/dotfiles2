@@ -34,7 +34,7 @@
   }: let
     inherit (self) inputs;
 
-    mkConfiguration = {
+    mkConfiguration = host: {
       nixOs,
       nixpkgs,
       system,
@@ -52,6 +52,7 @@
         specialArgs = {
           mySpecialArgs =
             {
+              inherit host;
               rootPath = toString self;
               inherit system;
               inherit inputs;
@@ -128,7 +129,7 @@
     in
       nixpkgs.lib.genAttrs hosts (
         host:
-          mkConfiguration (import (./hosts + "/${host}" + ".nix") {inherit inputs;})
+          mkConfiguration host (import (./hosts + "/${host}" + ".nix") {inherit inputs;})
       );
   in {
     devShell.x86_64-linux = configs.nixos.users.jakeh.devShell;

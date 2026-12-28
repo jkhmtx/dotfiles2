@@ -42,7 +42,7 @@ Flakes only see git-tracked files: `git add` new files before building.
 
 **Machine vs per-user.** NixOS modules get only machine-level `mySpecialArgs` (`rootPath`, `system`, `inputs`, `lib`, `unfree`) — no `user`/`repoPath` — so machine config can't depend on a user. A user's machine-side needs (account, SSH access, polkit ownership, default login session) live in `nixos/users/<name>.nix`, listed in the host's `nixOs.modules`. Desktop tooling and apps belong in Home Manager modules; `nixos/display` only offers sessions (Hyprland, Cinnamon) behind LightDM's slick greeter.
 
-**`mySpecialArgs` (Home Manager).** `rootPath`, `repoPath`, `system`, `inputs`, `lib` (this repo's `lib/`, not nixpkgs lib), `user`, `unfree`, `secrets` (secret name → decrypted path, from `secrets/paths.nix`). Modules read user specifics from here rather than hardcoding.
+**`mySpecialArgs` (Home Manager).** `host` (host file name), `rootPath`, `repoPath`, `system`, `inputs`, `lib` (this repo's `lib/`, not nixpkgs lib), `user`, `unfree`, `secrets` (secret name → decrypted path, from `secrets/paths.nix`). Modules read user specifics from here rather than hardcoding.
 
 **Unfree packages.** Each feature that needs unfree packages has an `unfree.nix` returning a list of package names. `unfree.nix` at the root builds `allowUnfreePredicate` from `mySpecialArgs.unfree` — the user's `unfree` list for Home Manager, and `nixOs.unfree` for the NixOS system. New unfree packages must be listed in a feature `unfree.nix` *and* that file referenced in the relevant list.
 

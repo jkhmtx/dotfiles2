@@ -1,5 +1,6 @@
 local terraform = { "terraform", command = "terraform fmt -" }
 local prettier = { "prettier" }
+local js = { "biome", "prettier", stop_after_first = true }
 
 local formatters_by_ft = {
 	lua = { "stylua" },
@@ -11,10 +12,10 @@ local formatters_by_ft = {
 	["terraform-vars"] = terraform,
 	rust = { "rustfmt" },
 
-	javascript = prettier,
-	typescript = prettier,
-	javascriptreact = prettier,
-	typescriptreact = prettier,
+	javascript = js,
+	typescript = js,
+	javascriptreact = js,
+	typescriptreact = js,
 	css = prettier,
 	scss = prettier,
 	less = prettier,
@@ -44,6 +45,13 @@ require("lze").load({
 
 			conform.setup({
 				formatters_by_ft = formatters_by_ft,
+				formatters = {
+					biome = {
+						condition = function(_, ctx)
+							return vim.fs.root(ctx.dirname, { "biome.json", "biome.jsonc" }) ~= nil
+						end,
+					},
+				},
 			})
 			local autoformatting = vim.api.nvim_create_augroup("AutoFormatting", {})
 			vim.api.nvim_create_autocmd("BufWritePre", {

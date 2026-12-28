@@ -16,6 +16,10 @@ in
         command = pkgs.lib.getExe ccstatusline;
         padding = 0;
       };
+      attribution = {
+        commit = "";
+        pr = "";
+      };
       enableArtifact = false;
       feedbackSurveyRate = 0;
       gcpAuthRefresh = "gcloud auth application-default login";

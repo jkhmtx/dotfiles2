@@ -17,6 +17,7 @@ in {
       ../dev/github
       ../dev/llm/claude
       ../dev/llm/sfk
+      ../dev/node
       ../dev/nvim
       ../dev/rust
       ../dev/ssh

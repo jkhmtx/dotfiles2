@@ -9,3 +9,14 @@ cd "${DOTFILES_DIR}"/dev/llm/claude
 rm -rf node_modules package-lock.json
 
 npm install --package-lock-only
+
+version=$(jq -r '.packages["node_modules/@anthropic-ai/claude-code"].version' package-lock.json)
+published=$(npm view @anthropic-ai/claude-code time --json | jq -r --arg v "${version}" '.[$v]')
+
+path=src/schemas/json/claude-code-settings.json
+rev=$(curl -fsSL "https://api.github.com/repos/SchemaStore/schemastore/commits?path=${path}&until=${published}&per_page=1" | jq -r '.[0].sha')
+hash=$(nix store prefetch-file --json "https://raw.githubusercontent.com/SchemaStore/schemastore/${rev}/${path}" | jq -r .hash)
+
+mkdir -p schema
+echo "${rev}" >schema/COMMIT.txt
+echo "${hash}" >schema/HASH.txt

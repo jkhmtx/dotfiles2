@@ -75,6 +75,11 @@ in {
             nixd
           ];
 
+          python = [
+            basedpyright
+            ruff
+          ];
+
           rust = [
             rustToolchain
           ];
@@ -214,6 +219,7 @@ in {
             lua = true;
             markdown = true;
             nix = true;
+            python = true;
             rust = true;
             shell = true;
             terraform = true;

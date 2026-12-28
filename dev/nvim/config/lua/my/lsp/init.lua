@@ -71,4 +71,8 @@ require("lze").load({
 		"my.lsp.jq",
 		ft = { "jq" },
 	}),
+	lsp_config({
+		"my.lsp.python",
+		ft = { "python" },
+	}),
 })

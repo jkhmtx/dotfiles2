@@ -4,14 +4,24 @@
   mySpecialArgs,
   ...
 }: let
-  inherit (mySpecialArgs) inputs;
-  inherit (inputs) nixCats nixpkgs;
-  inherit (nixCats) utils;
+  inherit (mySpecialArgs) inputs system;
+  inherit (inputs) nixpkgs;
+
+  # Neovim 0.13 renamed nvim.desktop to org.neovim.nvim.desktop, but nixCats'
+  # wrapper still reads the old name. Go back to using inputs.nixCats directly
+  # once https://github.com/BirdeeHub/nixCats-nvim/pull/417 is merged.
+  # `imports` can't depend on the `pkgs` module argument, hence legacyPackages.
+  nixCatsSrc = nixpkgs.legacyPackages.${system}.applyPatches {
+    name = "nixCats-patched";
+    src = inputs.nixCats;
+    patches = [./patches/nixcats-desktop-file.patch];
+  };
+  utils = import "${nixCatsSrc}/utils";
 
   rustToolchain = import ../rust/toolchain.nix pkgs;
 in {
   imports = [
-    nixCats.homeModule
+    (utils.mkHomeModules {})
   ];
   config = {
     home.sessionVariables.EDITOR = "${config.nixCats.out.packages.nvim}/bin/nvim";

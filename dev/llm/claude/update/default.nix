@@ -5,7 +5,7 @@
 }: let
   claudeUpdate = pkgs.writeShellApplication {
     name = "claude.update";
-    runtimeInputs = [pkgs.nodejs];
+    runtimeInputs = [pkgs.nodejs pkgs.curl pkgs.jq pkgs.gnused];
 
     runtimeEnv = {
       DOTFILES_DIR = mySpecialArgs.repoPath;

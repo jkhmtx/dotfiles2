@@ -17,7 +17,12 @@
   "lockFileMaintenance": {
     "enabled": true
   },
-  "baseBranches": ["main"],
+  "baseBranchPatterns": [
+    "main"
+  ],
+  "ignorePaths": [
+    "dev/llm/claude/**"
+  ],
   "automerge": true,
   "automergeType": "pr",
   "automergeStrategy": "squash",

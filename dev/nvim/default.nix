@@ -57,7 +57,7 @@ in {
             biome
             eslint
             prettier
-            vtsls
+            typescript
           ];
 
           jq = [
@@ -73,6 +73,11 @@ in {
             alejandra
             nix-doc
             nixd
+          ];
+
+          python = [
+            basedpyright
+            ruff
           ];
 
           rust = [
@@ -214,6 +219,7 @@ in {
             lua = true;
             markdown = true;
             nix = true;
+            python = true;
             rust = true;
             shell = true;
             terraform = true;

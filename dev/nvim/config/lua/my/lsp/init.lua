@@ -63,14 +63,16 @@ require("lze").load({
 		ft = {
 			"javascript",
 			"javascriptreact",
-			"javascript.jsx",
 			"typescript",
 			"typescriptreact",
-			"typescript.tsx",
 		},
 	}),
 	lsp_config({
 		"my.lsp.jq",
 		ft = { "jq" },
+	}),
+	lsp_config({
+		"my.lsp.python",
+		ft = { "python" },
 	}),
 })
